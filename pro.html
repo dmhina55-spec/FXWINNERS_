@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+  <title>FXWINNERS Pro Chart Terminal</title>
+  <meta name="description" content="FXWINNERS Pro Chart Terminal with 60+ TradingView drawing tools, icon-only favorites bar, non-blocking Pine Script v6 Web Worker, multi-cut bar replay, and 17-metric paper trading backtester.">
+  <link rel="icon" type="image/png" href="assets/fxwinners-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/pro.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Top Terminal Bar -->
+    <div class="topbar">
+      <a class="brand-link" href="index.html">
+        <img src="assets/fxwinners-logo.png" alt="FXWINNERS">
+        <span>FXWINNERS</span>
+      </a>
+      <select id="sym" aria-label="Market"></select>
+      <span id="tfs"></span>
+      <button data-panel="tfp" title="Favorite Timeframes">TF ★</button>
+      <div class="sep"></div>
+      <button data-panel="toolp" class="gold-btn" title="All 60+ TradingView Drawing Tools">All Tools ★</button>
+      <button data-panel="layouts" title="1 to 12 Chart Grid">Layouts</button>
+      <button data-panel="ind" title="EMA / SMA / Engulfing / CSV">Indicators</button>
+      <button data-panel="script" title="Pine Script v5/v6 Web Worker & JS">Pine v6</button>
+      <button data-panel="replay" class="gold-btn" title="Bar Replay & Paper Money Backtester">Replay &amp; Backtest</button>
+      <button data-panel="sessions" title="Saved Sessions (Device + Supabase)">Sessions</button>
+      <div class="sep"></div>
+      <button id="fit" title="Reset Zoom">Reset</button>
+      <button id="full" title="Fullscreen">Full</button>
+      <span id="pine-pill">Pine: Idle</span>
+      <span id="msg" aria-live="polite"></span>
+    </div>
+
+    <!-- Starred Favorite Drawing Tools Bar — ICONS ONLY (NO TEXT NAMES!) -->
+    <div id="fav-bar" aria-label="Starred favorite drawing tools (icons only)"></div>
+
+    <!-- Workspace: Left TV Tool Dock + Zero-Animation Chart Grid -->
+    <div class="workspace">
+      <aside id="dock" aria-label="Drawing Tools Dock"></aside>
+      <div id="grid-wrap">
+        <div id="grid"></div>
+        <!-- Floating TradingView-style Bar Replay Bar (with Cut Again!) -->
+        <div id="replay-bar" role="toolbar" aria-label="Bar Replay Controls"></div>
+        <!-- Expandable Tool / Script / Replay / Backtest Drawer -->
+        <div id="panel"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/supabase-client.js"></script>
+  <script src="js/tv-tools.js"></script>
+  <script src="js/backtest-engine.js"></script>
+  <script src="js/pro-app.js"></script>
+</body>
+</html>

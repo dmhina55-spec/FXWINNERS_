@@ -1,0 +1,10 @@
+-- Quick Reference: Run the full migration file instead:
+--   supabase/migrations/20261229000000_fxwinners_schema.sql
+--
+-- Project URL: https://uzhpsidnkumkhoqnmrlr.supabase.co
+-- Steps:
+-- 1. Open Supabase Dashboard -> SQL Editor
+-- 2. Paste and run supabase/migrations/20261229000000_fxwinners_schema.sql
+-- 3. Open Project Settings -> API -> copy the anon (publishable) key
+-- 4. Paste the anon key inside FXWINNERS -> Setup (index.html#feed)
+-- Never paste the service_role key into client code or GitHub.
