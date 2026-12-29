@@ -1,0 +1,499 @@
+/* ==========================================================================
+   FXWINNERS — Living Motion Graphics & Scroll Pop-Out Choreography
+   1. Hero FXWINNERS Fire & Ice Logo — Endless Loop
+   2. Academy Discipline Summit Sunrise — Endless Loop
+   3. Scroll-Down / Scroll-Up Pop-Out Reveal Engine
+   Strictly excluded from all live candle charts.
+   ========================================================================== */
+
+@keyframes ctaShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---------------- Landing Hero Section ---------------- */
+.hero-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
+  gap: clamp(24px, 4vw, 58px);
+  align-items: center;
+  padding: clamp(26px, 4.5vw, 62px) 0 clamp(22px, 3vw, 44px);
+  min-height: min(82vh, 760px);
+}
+
+@media (max-width: 960px) {
+  .hero-stage {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding-top: 22px;
+  }
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 3;
+}
+
+.hero-copy h1 {
+  margin: 14px 0 16px;
+  letter-spacing: -0.03em;
+}
+
+.hero-copy .accent-fire {
+  color: var(--fire-hot);
+  text-shadow: 0 0 28px rgba(255, 74, 38, 0.45);
+}
+
+.hero-copy .accent-ice {
+  color: var(--ice-bright);
+  text-shadow: 0 0 28px rgba(0, 200, 255, 0.45);
+}
+
+.hero-lead {
+  font-size: clamp(15px, 1.35vw, 18px);
+  color: var(--txt-secondary);
+  max-width: 580px;
+  line-height: 1.65;
+  margin: 0 0 24px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+/* ---------------- 1. FXWINNERS LOGO — ENDLESS LIVING MOTION GRAPHIC ---------------- */
+.fx-motion-stage {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  border-radius: var(--r-xl);
+  perspective: 1100px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.fx-motion-aura {
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 22% 45%, rgba(255, 74, 38, 0.42), transparent 52%),
+    radial-gradient(circle at 78% 45%, rgba(0, 200, 255, 0.42), transparent 52%);
+  filter: blur(42px);
+  opacity: 0.78;
+  animation: auraBreathe 5.6s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes auraBreathe {
+  0% { transform: scale(0.94) rotate(-2deg); opacity: 0.62; }
+  50% { transform: scale(1.06) rotate(2deg); opacity: 0.94; }
+  100% { transform: scale(0.98) rotate(-1deg); opacity: 0.74; }
+}
+
+.fx-motion-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  background: #06090f;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    -18px 20px 60px -18px rgba(255, 74, 38, 0.42),
+    18px 20px 60px -18px rgba(0, 200, 255, 0.42),
+    0 36px 90px -30px rgba(0, 0, 0, 0.92);
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+
+/* Living Ken Burns & breathing energy zoom on FXWINNERS uploaded art */
+.fx-motion-img {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  animation: fxLogoLoop 11s ease-in-out infinite;
+  will-change: transform, filter;
+}
+
+@keyframes fxLogoLoop {
+  0% {
+    transform: scale(1.00) translate3d(0, 0, 0);
+    filter: contrast(1.04) saturate(1.08) brightness(0.98);
+  }
+  28% {
+    transform: scale(1.065) translate3d(-1.4%, -1.2%, 0);
+    filter: contrast(1.10) saturate(1.22) brightness(1.07);
+  }
+  52% {
+    transform: scale(1.09) translate3d(1.1%, -0.8%, 0);
+    filter: contrast(1.12) saturate(1.18) brightness(1.04);
+  }
+  78% {
+    transform: scale(1.055) translate3d(0.6%, 1.2%, 0);
+    filter: contrast(1.08) saturate(1.20) brightness(1.08);
+  }
+  100% {
+    transform: scale(1.00) translate3d(0, 0, 0);
+    filter: contrast(1.04) saturate(1.08) brightness(0.98);
+  }
+}
+
+/* Dual fire/ice energy pulse overlay */
+.fx-energy-fire,
+.fx-energy-ice {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.fx-energy-fire {
+  background: radial-gradient(ellipse 60% 75% at 15% 48%, rgba(255, 95, 25, 0.36), transparent 65%);
+  animation: firePulse 3.2s ease-in-out infinite alternate;
+}
+
+.fx-energy-ice {
+  background: radial-gradient(ellipse 60% 75% at 85% 44%, rgba(0, 212, 255, 0.38), transparent 65%);
+  animation: icePulse 3.6s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes firePulse {
+  0% { opacity: 0.22; transform: translateY(4%) scale(0.95); }
+  100% { opacity: 0.72; transform: translateY(-3%) scale(1.08); }
+}
+
+@keyframes icePulse {
+  0% { opacity: 0.25; transform: translateY(-3%) scale(0.96); }
+  100% { opacity: 0.75; transform: translateY(3%) scale(1.08); }
+}
+
+/* Chrome shimmer light sweep gliding across the logo forever */
+.fx-shimmer-sweep {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.fx-shimmer-sweep::after {
+  content: '';
+  position: absolute;
+  top: -30%;
+  left: -60%;
+  width: 45%;
+  height: 160%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.04) 35%,
+    rgba(255, 255, 255, 0.34) 50%,
+    rgba(92, 225, 255, 0.14) 58%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  animation: chromeSweep 5.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes chromeSweep {
+  0%, 15% { left: -65%; opacity: 0; }
+  25% { opacity: 1; }
+  62% { left: 125%; opacity: 1; }
+  75%, 100% { left: 125%; opacity: 0; }
+}
+
+/* Subtle energy ring orbiting the hero frame */
+.fx-orbit-ring {
+  position: absolute;
+  inset: -12px;
+  border-radius: calc(var(--r-xl) + 10px);
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 74, 38, 0.75),
+    transparent 22%,
+    rgba(0, 200, 255, 0.75) 50%,
+    transparent 74%,
+    rgba(255, 74, 38, 0.75)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  padding: 2px;
+  animation: ringSpin 9s linear infinite;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+@keyframes ringSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Floating particle canvas inside hero logo & discipline frames */
+.fx-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Floating live badge pills on edges of the hero graphic */
+.hero-float-chip {
+  position: absolute;
+  z-index: 4;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: rgba(8, 12, 22, 0.86);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--txt-primary);
+  box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.85);
+  animation: floatChip 4.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.hero-float-chip.tl {
+  top: 14px;
+  left: -14px;
+  border-color: rgba(255, 74, 38, 0.48);
+  color: #ffb09c;
+}
+
+.hero-float-chip.br {
+  bottom: 20px;
+  right: -14px;
+  border-color: rgba(0, 200, 255, 0.48);
+  color: #9beeff;
+  animation-delay: -2.2s;
+}
+
+@keyframes floatChip {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-9px); }
+}
+
+@media (max-width: 640px) {
+  .hero-float-chip.tl { left: 10px; }
+  .hero-float-chip.br { right: 10px; }
+}
+
+/* ---------------- 2. DISCIPLINE ACADEMY PORTRAIT — ENDLESS LIVING MOTION GRAPHIC ---------------- */
+.discipline-stage {
+  position: relative;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  min-height: 490px;
+  background: #0a0906;
+  border: 1px solid rgba(245, 185, 66, 0.34);
+  box-shadow:
+    0 24px 70px -22px rgba(245, 185, 66, 0.28),
+    0 32px 84px -26px rgba(0, 0, 0, 0.92);
+  display: flex;
+  align-items: flex-end;
+  transform-style: preserve-3d;
+}
+
+.discipline-img {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  object-position: center 35%;
+  animation: disciplineBreath 14s ease-in-out infinite;
+  will-change: transform, filter;
+}
+
+@keyframes disciplineBreath {
+  0% {
+    transform: scale(1.00) translate3d(0, 0, 0);
+    filter: contrast(1.04) saturate(1.08) brightness(0.96);
+  }
+  33% {
+    transform: scale(1.075) translate3d(0, -1.6%, 0);
+    filter: contrast(1.10) saturate(1.22) brightness(1.06);
+  }
+  66% {
+    transform: scale(1.09) translate3d(-1.0%, -0.6%, 0);
+    filter: contrast(1.12) saturate(1.18) brightness(1.03);
+  }
+  100% {
+    transform: scale(1.00) translate3d(0, 0, 0);
+    filter: contrast(1.04) saturate(1.08) brightness(0.96);
+  }
+}
+
+/* Pulsing golden sunrise solar corona behind the peak silhouette */
+.discipline-sun-glow {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  width: 260px;
+  height: 260px;
+  transform: translate(-50%, -22%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 224, 128, 0.62) 0%, rgba(245, 160, 40, 0.28) 38%, transparent 72%);
+  mix-blend-mode: screen;
+  filter: blur(18px);
+  animation: sunPulse 4.8s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes sunPulse {
+  0% { transform: translate(-50%, -22%) scale(0.86); opacity: 0.45; }
+  100% { transform: translate(-50%, -22%) scale(1.26); opacity: 0.92; }
+}
+
+/* Rotating faint sun rays */
+.discipline-rays {
+  position: absolute;
+  top: 26%;
+  left: 50%;
+  width: 520px;
+  height: 520px;
+  transform: translate(-50%, -50%);
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 214, 102, 0.14) 0deg 8deg,
+    transparent 8deg 26deg
+  );
+  -webkit-mask-image: radial-gradient(circle, #000 0%, rgba(0,0,0,0.45) 35%, transparent 68%);
+  mask-image: radial-gradient(circle, #000 0%, rgba(0,0,0,0.45) 35%, transparent 68%);
+  mix-blend-mode: screen;
+  animation: raysSpin 48s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes raysSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Drifting atmospheric mountain mist layers */
+.discipline-mist {
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  bottom: 12%;
+  height: 36%;
+  background:
+    radial-gradient(ellipse 40% 50% at 25% 60%, rgba(255, 232, 185, 0.18), transparent 70%),
+    radial-gradient(ellipse 45% 45% at 70% 50%, rgba(255, 210, 140, 0.14), transparent 70%);
+  filter: blur(22px);
+  animation: mistDrift 12s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@keyframes mistDrift {
+  0% { transform: translateX(-8%) scaleY(1); opacity: 0.45; }
+  100% { transform: translateX(8%) scaleY(1.15); opacity: 0.85; }
+}
+
+.discipline-caption {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  padding: 16px 18px;
+  background: linear-gradient(180deg, transparent 0%, rgba(6, 7, 10, 0.86) 55%, rgba(6, 7, 10, 0.96) 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--gold-bright);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ---------------- 3. Scroll-Down / Scroll-Up Pop-Out Animations ---------------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 46px, 0) scale(0.95);
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+[data-reveal="left"] {
+  transform: translate3d(-48px, 0, 0) scale(0.96);
+}
+
+[data-reveal="right"] {
+  transform: translate3d(48px, 0, 0) scale(0.96);
+}
+
+[data-reveal="pop"] {
+  transform: translate3d(0, 28px, 0) scale(0.88);
+}
+
+/* Re-animates smoothly when scrolling UP or DOWN */
+[data-reveal].is-above {
+  transform: translate3d(0, -40px, 0) scale(0.95);
+}
+
+[data-reveal].in-view {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Stagger helpers */
+[data-delay="1"] { transition-delay: 0.08s; }
+[data-delay="2"] { transition-delay: 0.16s; }
+[data-delay="3"] { transition-delay: 0.24s; }
+[data-delay="4"] { transition-delay: 0.32s; }
+[data-delay="5"] { transition-delay: 0.40s; }
+
+/* Academy pop-in for step explanation */
+.pop-in {
+  animation: popExplain 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes popExplain {
+  0% { opacity: 0; transform: translateY(14px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Respect reduced motion while keeping core layout clean */
+@media (prefers-reduced-motion: reduce) {
+  .fx-motion-img,
+  .fx-motion-aura,
+  .fx-energy-fire,
+  .fx-energy-ice,
+  .fx-shimmer-sweep::after,
+  .fx-orbit-ring,
+  .hero-float-chip,
+  .discipline-img,
+  .discipline-sun-glow,
+  .discipline-rays,
+  .discipline-mist,
+  .btn-cta-pro,
+  .pop-in {
+    animation: none !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
